@@ -1,26 +1,26 @@
-﻿# Gerenciador de Pontos Turisticos
+# Gerenciador de Pontos Turísticos
 
-Aplicacao web monolitica desenvolvida em ASP.NET Core MVC para cadastro, listagem, busca, edicao e exclusao de pontos turisticos do Brasil.
+Aplicação web monolítica desenvolvida em ASP.NET Core MVC para cadastro, listagem, busca, edição e exclusão de pontos turísticos do Brasil.
 
-## Visao Geral
+## Visão Geral
 
 O sistema permite:
 
-- cadastrar pontos turisticos
-- listar registros com ordenacao por data de inclusao
-- buscar por nome, descricao, cidade, estado e endereco
-- paginar os resultados
-- visualizar detalhes de um ponto turistico
-- editar e excluir registros
+- cadastrar pontos turísticos;
+- listar registros com ordenação por data de inclusão;
+- buscar por nome, descrição, cidade, estado e endereço;
+- paginar os resultados;
+- visualizar os detalhes de um ponto turístico;
+- editar e excluir registros.
 
 Cada cadastro possui:
 
-- nome
-- descricao com limite de 100 caracteres
-- cidade
-- estado
-- endereco
-- data de inclusao
+- nome;
+- descrição com limite de 100 caracteres;
+- cidade;
+- estado;
+- endereço;
+- data de inclusão.
 
 ## Tecnologias
 
@@ -38,11 +38,11 @@ Antes de executar o projeto, instale:
 - .NET SDK 10
 - Docker Desktop
 
-Tambem garanta que a porta `1433` esteja livre para o SQL Server do container.
+Também garanta que a porta `1433` esteja livre para o SQL Server do contêiner.
 
 ## Como Executar
 
-### 1. Clonar o repositorio
+### 1. Clonar o repositório
 
 ```bash
 git clone <url-do-repositorio>
@@ -65,7 +65,7 @@ No Linux ou macOS:
 cp .env.example .env
 ```
 
-O arquivo `.env` concentra as configuracoes locais da aplicacao e do banco:
+O arquivo `.env` concentra as configurações locais da aplicação e do banco:
 
 ```env
 DB_SERVER=localhost
@@ -75,7 +75,7 @@ DB_USER=sa
 DB_PASSWORD=GerenciadorPontoTuristico@123
 ```
 
-O `.env` esta no `.gitignore`, entao ele nao deve ser enviado para o GitHub.
+O `.env` está no `.gitignore`, então não deve ser enviado para o GitHub.
 
 ### 3. Subir o banco de dados
 
@@ -85,80 +85,80 @@ Na raiz do projeto, execute:
 docker compose up -d
 ```
 
-Isso inicia um SQL Server com a configuracao usada pela aplicacao.
+Isso inicia um SQL Server com a configuração usada pela aplicação.
 
-### 4. Restaurar e executar a aplicacao
+### 4. Restaurar e executar a aplicação
 
 ```bash
 dotnet restore
 dotnet run
 ```
 
-Na primeira execucao, a aplicacao cria automaticamente o banco e a tabela necessarios.
+Na primeira execução, a aplicação cria automaticamente o banco e a tabela necessários.
 
 ## Acesso
 
-Com a aplicacao em execucao, acesse uma das URLs:
+Com a aplicação em execução, acesse uma das URLs:
 
 - `http://localhost:5124`
 - `https://localhost:7054`
 
-A rota inicial abre a listagem de pontos turisticos.
+A rota inicial abre a listagem de pontos turísticos.
 
 ## Estrutura do Projeto
 
-- `Controllers`: fluxo HTTP e navegacao das telas
-- `Data`: `DbContext` e configuracoes de mapeamento
+- `Controllers`: fluxo HTTP e navegação das telas
+- `Data`: `DbContext` e configurações de mapeamento
 - `Models`: entidades e modelos de apoio
 - `Repositorios`: acesso ao banco de dados
-- `Services`: regras de aplicacao
+- `Services`: regras de aplicação
 - `Support`: estruturas auxiliares
 - `ViewModels`: modelos usados pelas views
-- `Views`: paginas MVC
-- `wwwroot`: arquivos estaticos
+- `Views`: páginas MVC
+- `wwwroot`: arquivos estáticos
 - `database`: script SQL para apoio manual
 
 ## Banco de Dados
 
-Configuracao padrao definida no `.env`:
+Configuração padrão definida no `.env`:
 
 - servidor: `localhost,1433`
 - banco: `GerenciadorPontosTuristicosDb`
-- usuario: `sa`
+- usuário: `sa`
 - senha: definida em `DB_PASSWORD`
 
 Arquivo de apoio:
 
 - `database/manual-setup.sql`
 
-Esse script pode ser usado para criacao manual da base em um SQL Server compativel, se necessario.
+Esse script pode ser usado para criação manual da base em um SQL Server compatível, se necessário.
 
-## Roteiro Rapido de Teste
+## Roteiro Rápido de Teste
 
 Para validar o sistema manualmente:
 
-1. suba o banco com `docker compose up -d`
-2. rode a aplicacao com `dotnet run`
-3. cadastre um ponto turistico
-4. confira a listagem, busca e paginacao
-5. abra a tela de detalhes
-6. edite o cadastro
-7. exclua o registro
+1. suba o banco com `docker compose up -d`;
+2. execute a aplicação com `dotnet run`;
+3. cadastre um ponto turístico;
+4. confira a listagem, a busca e a paginação;
+5. abra a tela de detalhes;
+6. edite o cadastro;
+7. exclua o registro.
 
-## Observacoes
+## Observações
 
 Se a porta `1433` estiver em uso:
 
-- pare a instancia que ja esta usando a porta
-- ou altere o valor de `DB_PORT` no `.env`
+- pare a instância que já está usando a porta;
+- ou altere o valor de `DB_PORT` no `.env`.
 
-Se voce ja tiver subido o container antes de mudar a senha do SQL Server, recrie o ambiente para aplicar a nova configuracao:
+Se você já tiver subido o contêiner antes de mudar a senha do SQL Server, recrie o ambiente para aplicar a nova configuração:
 
 ```bash
 docker compose down -v
 docker compose up -d
 ```
 
-O comando `docker compose down -v` remove os containers e tambem o volume do banco, o que faz o SQL Server iniciar do zero na proxima subida.
+O comando `docker compose down -v` remove os contêineres e também o volume do banco, o que faz o SQL Server iniciar do zero na próxima subida.
 
-Se preferir nao usar Docker, voce pode apontar o projeto para qualquer SQL Server compativel ajustando os valores do `.env`.
+Se preferir não usar Docker, você pode apontar o projeto para qualquer SQL Server compatível ajustando os valores do `.env`.
