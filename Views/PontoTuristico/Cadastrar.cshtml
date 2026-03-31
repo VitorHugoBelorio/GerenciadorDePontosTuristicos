@@ -1,0 +1,72 @@
+@model PontoTuristicoFormViewModel
+
+@{
+    var titulo = Model.EmEdicao ? "Editar ponto turistico" : "Cadastrar ponto turistico";
+    var acao = Model.EmEdicao ? "Editar" : "Cadastrar";
+    var textoBotao = Model.EmEdicao ? "Salvar alteracoes" : "Salvar cadastro";
+
+    ViewData["Title"] = titulo;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">@titulo</h1>
+        <p class="text-secondary mb-0">Preencha os campos e salve o registro.</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-outline-secondary">Voltar para listagem</a>
+</div>
+
+<section class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <form asp-action="@acao" method="post" class="row g-3">
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="col-12">
+                <label asp-for="Nome" class="form-label"></label>
+                <input asp-for="Nome" class="form-control" placeholder="Ex: Cristo Redentor" />
+                <span asp-validation-for="Nome" class="text-danger small"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Descricao" class="form-label"></label>
+                <textarea asp-for="Descricao"
+                          class="form-control"
+                          rows="3"
+                          maxlength="100"
+                          placeholder="Resumo do ponto turistico"></textarea>
+                <span asp-validation-for="Descricao" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Cidade" class="form-label"></label>
+                <input asp-for="Cidade" class="form-control" placeholder="Ex: Rio de Janeiro" />
+                <span asp-validation-for="Cidade" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Estado" class="form-label"></label>
+                <select asp-for="Estado" asp-items="Model.Estados" class="form-select">
+                    <option value="">Selecione um estado</option>
+                </select>
+                <span asp-validation-for="Estado" class="text-danger small"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Endereco" class="form-label"></label>
+                <input asp-for="Endereco" class="form-control" placeholder="Ex: Av. Atlantica, 1702" />
+                <span asp-validation-for="Endereco" class="text-danger small"></span>
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">@textoBotao</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

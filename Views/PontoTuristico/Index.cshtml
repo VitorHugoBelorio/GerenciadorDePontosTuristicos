@@ -1,0 +1,140 @@
+﻿@model PontosTuristicosListagemViewModel
+
+@{
+    ViewData["Title"] = "Pontos turisticos";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">Pontos turisticos</h1>
+    </div>
+
+    <a asp-action="Cadastrar" class="btn btn-primary">Novo cadastro</a>
+</div>
+
+@if (TempData["MensagemSucesso"] is string mensagemSucesso)
+{
+    <div class="alert alert-success" role="alert">
+        @mensagemSucesso
+    </div>
+}
+
+@if (TempData["MensagemErro"] is string mensagemErro)
+{
+    <div class="alert alert-danger" role="alert">
+        @mensagemErro
+    </div>
+}
+
+<section class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-9">
+                <label for="termoBusca" class="form-label">Buscar</label>
+                <input id="termoBusca"
+                       name="termoBusca"
+                       value="@Model.TermoBusca"
+                       class="form-control"
+                       placeholder="Digite nome, descricao, cidade, estado ou endereco" />
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">Buscar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary flex-fill">Limpar</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@if (Model.Itens.Any())
+{
+    <div class="card border-0 shadow-sm">
+        <div class="card-body border-bottom py-3">
+            <p class="mb-0 text-secondary">
+                Exibindo @Model.PrimeiroItemExibido ate @Model.UltimoItemExibido de @Model.TotalItens registros.
+            </p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descricao</th>
+                        <th>Local</th>
+                        <th>Endereco</th>
+                        <th class="text-end">Acoes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Itens)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                <a asp-action="Detalhes" asp-route-id="@item.Id" class="link-dark text-decoration-none">
+                                    @item.Nome
+                                </a>
+                            </td>
+                            <td>@item.Descricao</td>
+                            <td>@item.Cidade - @item.Estado</td>
+                            <td>@item.Endereco</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-2 flex-wrap justify-content-end">
+                                    <a asp-action="Detalhes" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalhes</a>
+                                    <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                                    <form asp-action="Excluir" asp-route-id="@item.Id" method="post"
+                                          onsubmit="return confirm('Deseja excluir este ponto turistico?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.TotalPaginas > 1)
+    {
+        <nav aria-label="Paginacao" class="mt-4">
+            <ul class="pagination justify-content-center mb-0">
+                <li class="page-item @(Model.TemPaginaAnterior ? string.Empty : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-termoBusca="@Model.TermoBusca"
+                       asp-route-pagina="@(Model.PaginaAtual - 1)">
+                        Anterior
+                    </a>
+                </li>
+
+                @for (var pagina = 1; pagina <= Model.TotalPaginas; pagina++)
+                {
+                    <li class="page-item @(pagina == Model.PaginaAtual ? "active" : string.Empty)">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-termoBusca="@Model.TermoBusca"
+                           asp-route-pagina="@pagina">
+                            @pagina
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.TemProximaPagina ? string.Empty : "disabled")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-termoBusca="@Model.TermoBusca"
+                       asp-route-pagina="@(Model.PaginaAtual + 1)">
+                        Proxima
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="alert alert-light border" role="alert">
+        Nenhum ponto turistico encontrado.
+    </div>
+}

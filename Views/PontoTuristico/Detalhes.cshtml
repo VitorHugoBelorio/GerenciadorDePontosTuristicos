@@ -1,0 +1,47 @@
+﻿@model PontoTuristicoDetalhesViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do ponto turistico";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">@Model.Nome</h1>
+        <p class="text-secondary mb-0">Visualizacao completa do ponto turistico selecionado.</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary">Voltar para listagem</a>
+        <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">Editar cadastro</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <section class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">Descricao</h2>
+                <p class="mb-0">@Model.Descricao</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <section class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-3">Localizacao</h2>
+
+                <dl class="mb-0">
+                    <dt class="text-secondary small text-uppercase mb-1">Cidade e estado</dt>
+                    <dd class="mb-3">@Model.Localizacao</dd>
+
+                    <dt class="text-secondary small text-uppercase mb-1">Endereco</dt>
+                    <dd class="mb-3">@Model.Endereco</dd>
+
+                    <dt class="text-secondary small text-uppercase mb-1">Data de inclusao</dt>
+                    <dd class="mb-0">@Model.DataInclusao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+                </dl>
+            </div>
+        </section>
+    </div>
+</div>
