@@ -8,12 +8,12 @@ namespace GerenciadorDePontosTuristicos.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            return RedirectToAction("Index", "PontoTuristico");
         }
 
         public IActionResult Privacy()
         {
-            return View();
+            return RedirectToAction("Index", "PontoTuristico");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
